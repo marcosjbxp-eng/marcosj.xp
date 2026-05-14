@@ -1,0 +1,135 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Felipe Cell | Celulares & Acessórios{% endblock %}</title>
+    
+    <!-- Meta SEO Básicas -->
+    <meta name="description" content="A melhor loja para comprar celulares, acessórios premium e assistência especializada.">
+    
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome para Ícones -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- CSS Customizado (Novo Design System) -->
+    <link rel="stylesheet" href="{% static 'css/design-system.css' %}">
+    <link rel="stylesheet" href="{% static 'css/components.css' %}">
+    
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+
+    <!-- Announcement Bar -->
+    <div class="announcement-bar">
+        <div class="container">
+            FRETE GRÁTIS EM COMPRAS ACIMA DE R$ 299 | <a href="#">VEJA AS CONDIÇÕES</a>
+        </div>
+    </div>
+
+    <!-- Header / Navbar -->
+    <header class="header">
+        <div class="container navbar">
+            <!-- Esquerda: Links e Logo -->
+            <div class="nav-left">
+                <a href="/" class="nav-logo">
+                    <img src="{% static 'img/logo.jpeg' %}" alt="Felipe Cell" style="height: 60px;">
+                </a>
+                <nav class="nav-links">
+                    <a href="#">Smartphones</a>
+                    <a href="#">Acessórios</a>
+                    <a href="#">Assistência</a>
+                    <a href="#">Ofertas</a>
+                </nav>
+            </div>
+
+            <!-- Direita: Busca e Ícones -->
+            <div class="nav-right">
+                <!-- Barra de Pesquisa -->
+                <div class="search-container">
+                    <i class="fa-solid fa-magnifying-glass" style="color: var(--text-muted);"></i>
+                    <form action="#" method="GET">
+                        <input type="text" name="q" placeholder="Buscar produtos...">
+                    </form>
+                </div>
+                
+                <!-- Ícone de Usuário -->
+                <button class="nav-icon" aria-label="Minha Conta">
+                    <i class="fa-regular fa-user"></i>
+                </button>
+                
+                <!-- Ícone de Carrinho -->
+                <button class="nav-icon" aria-label="Carrinho">
+                    <i class="fa-solid fa-bag-shopping"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Conteúdo Principal -->
+    <main>
+        {% block content %}
+        {% endblock content %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <!-- Coluna 1: Sobre -->
+                <div class="footer-column">
+                    <h4>Felipe Cell</h4>
+                    <p style="color: var(--text-muted); font-size: 0.95rem; line-height: 1.6;">
+                        Especialistas em smartphones e acessórios premium. Qualidade e confiança para você.
+                    </p>
+                </div>
+                
+                <!-- Coluna 2: Links Rápidos -->
+                <div class="footer-column">
+                    <h4>Loja</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Todos os Produtos</a></li>
+                        <li><a href="#">Apple</a></li>
+                        <li><a href="#">Samsung</a></li>
+                        <li><a href="#">Carregadores & Cabos</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Coluna 3: Suporte -->
+                <div class="footer-column">
+                    <h4>Suporte</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Assistência Técnica</a></li>
+                        <li><a href="#">Fale Conosco</a></li>
+                        <li><a href="#">Política de Troca</a></li>
+                        <li><a href="#">Rastreio de Pedido</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Coluna 4: Newsletter -->
+                <div class="footer-column">
+                    <h4>Fique por Dentro</h4>
+                    <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 0.5rem;">Assine para receber ofertas exclusivas.</p>
+                    <form class="newsletter-form">
+                        <input type="email" placeholder="Seu e-mail">
+                        <button type="submit" class="btn btn-secondary"><i class="fa-solid fa-arrow-right"></i></button>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                &copy; {% now "Y" %} Felipe Cell - Celulares & Acessórios. Todos os direitos reservados.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts Base -->
+    <script src="{% static 'js/main.js' %}"></script>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

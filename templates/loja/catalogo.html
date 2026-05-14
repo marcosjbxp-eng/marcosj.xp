@@ -1,0 +1,179 @@
+{% extends "base.html" %}
+{% load static %}
+{% load loja_tags %}
+
+{% block title %}
+{% if filtros_ativos.busca %}Busca: {{ filtros_ativos.busca }} | NovaTech{% elif filtros_ativos.categoria %}{{ filtros_ativos.categoria|title }} | NovaTech{% else %}Catálogo | NovaTech{% endif %}
+{% endblock %}
+
+{% block meta_description %}Encontre o celular seminovo perfeito. Filtre por marca, preço, condição e armazenamento.{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/pages/home.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="catalog-layout">
+        <!-- Sidebar de Filtros -->
+        <aside class="catalog-sidebar" id="filterSidebar">
+            <div class="filter-group">
+                <h3>Marca</h3>
+                {% for marca in marcas %}
+                <label>
+                    <input type="checkbox" name="marca" value="{{ marca.slug }}"
+                        {% if filtros_ativos.marca == marca.slug %}checked{% endif %}
+                        onchange="applyFilter('marca', '{{ marca.slug }}')">
+                    {{ marca.nome }}
+                </label>
+                {% endfor %}
+            </div>
+
+            <div class="filter-group">
+                <h3>Condição</h3>
+                <label>
+                    <input type="checkbox" name="condicao" value="excelente"
+                        {% if filtros_ativos.condicao == 'excelente' %}checked{% endif %}
+                        onchange="applyFilter('condicao', 'excelente')">
+                    Excelente
+                </label>
+                <label>
+                    <input type="checkbox" name="condicao" value="muito_bom"
+                        {% if filtros_ativos.condicao == 'muito_bom' %}checked{% endif %}
+                        onchange="applyFilter('condicao', 'muito_bom')">
+                    Muito Bom
+                </label>
+                <label>
+                    <input type="checkbox" name="condicao" value="bom"
+                        {% if filtros_ativos.condicao == 'bom' %}checked{% endif %}
+                        onchange="applyFilter('condicao', 'bom')">
+                    Bom
+                </label>
+            </div>
+
+            <div class="filter-group">
+                <h3>Armazenamento</h3>
+                <label>
+                    <input type="checkbox" name="armazenamento" value="64"
+                        {% if filtros_ativos.armazenamento == '64' %}checked{% endif %}
+                        onchange="applyFilter('armazenamento', '64')">
+                    64 GB
+                </label>
+                <label>
+                    <input type="checkbox" name="armazenamento" value="128"
+                        {% if filtros_ativos.armazenamento == '128' %}checked{% endif %}
+                        onchange="applyFilter('armazenamento', '128')">
+                    128 GB
+                </label>
+                <label>
+                    <input type="checkbox" name="armazenamento" value="256"
+                        {% if filtros_ativos.armazenamento == '256' %}checked{% endif %}
+                        onchange="applyFilter('armazenamento', '256')">
+                    256 GB
+                </label>
+                <label>
+                    <input type="checkbox" name="armazenamento" value="512"
+                        {% if filtros_ativos.armazenamento == '512' %}checked{% endif %}
+                        onchange="applyFilter('armazenamento', '512')">
+                    512 GB
+                </label>
+            </div>
+
+            <div class="filter-group">
+                <h3>Faixa de Preço</h3>
+                <label>
+                    <input type="checkbox" onchange="applyPriceFilter(0, 1000)">
+                    Até R$ 1.000
+                </label>
+                <label>
+                    <input type="checkbox" onchange="applyPriceFilter(1000, 2000)">
+                    R$ 1.000 — R$ 2.000
+                </label>
+                <label>
+                    <input type="checkbox" onchange="applyPriceFilter(2000, 3500)">
+                    R$ 2.000 — R$ 3.500
+                </label>
+                <label>
+                    <input type="checkbox" onchange="applyPriceFilter(3500, 99999)">
+                    Acima de R$ 3.500
+                </label>
+            </div>
+        </aside>
+
+        <!-- Conteúdo do Catálogo -->
+        <div class="catalog-main">
+            <!-- Toolbar -->
+            <div class="catalog-toolbar">
+                <div class="flex items-center gap-4">
+                    <button class="btn btn-secondary btn-sm" onclick="toggleFilters()" style="display:none;" id="filterToggle">
+                        ☰ Filtros
+                    </button>
+                    <span class="results-count">
+                        {% if filtros_ativos.busca %}
+                            Resultados para "<strong>{{ filtros_ativos.busca }}</strong>"
+                        {% else %}
+                            <strong>{{ produtos|length }}</strong> produtos encontrados
+                        {% endif %}
+                    </span>
+                </div>
+                <select onchange="applySort(this.value)" id="sortSelect">
+                    <option value="-destaque" {% if filtros_ativos.ordenar == '-destaque' %}selected{% endif %}>Relevância</option>
+                    <option value="menor_preco" {% if filtros_ativos.ordenar == 'menor_preco' %}selected{% endif %}>Menor Preço</option>
+                    <option value="maior_preco" {% if filtros_ativos.ordenar == 'maior_preco' %}selected{% endif %}>Maior Preço</option>
+                    <option value="mais_vendidos" {% if filtros_ativos.ordenar == 'mais_vendidos' %}selected{% endif %}>Mais Vendidos</option>
+                    <option value="mais_recentes" {% if filtros_ativos.ordenar == 'mais_recentes' %}selected{% endif %}>Mais Recentes</option>
+                </select>
+            </div>
+
+            <!-- Grid de Produtos -->
+            <div class="products-grid">
+                {% for produto in produtos %}
+                    {% include "components/card_produto.html" with produto=produto %}
+                {% empty %}
+                    <div style="grid-column:1/-1;text-align:center;padding:var(--space-16) 0;">
+                        <div style="font-size:4rem;margin-bottom:var(--space-4);">🔍</div>
+                        <h3 class="heading-2">Nenhum produto encontrado</h3>
+                        <p class="body-lg" style="margin:var(--space-3) 0 var(--space-6);">Tente ajustar os filtros ou buscar por outro termo.</p>
+                        <a href="{% url 'loja:catalogo' %}" class="btn btn-primary">Limpar Filtros</a>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Funções de filtro do catálogo
+    function applyFilter(key, value) {
+        const url = new URL(window.location.href);
+        if (url.searchParams.get(key) === value) {
+            url.searchParams.delete(key);
+        } else {
+            url.searchParams.set(key, value);
+        }
+        window.location.href = url.toString();
+    }
+
+    function applyPriceFilter(min, max) {
+        const url = new URL(window.location.href);
+        url.searchParams.set('preco_min', min);
+        url.searchParams.set('preco_max', max);
+        window.location.href = url.toString();
+    }
+
+    function applySort(value) {
+        const url = new URL(window.location.href);
+        url.searchParams.set('ordenar', value);
+        window.location.href = url.toString();
+    }
+
+    function toggleFilters() {
+        document.getElementById('filterSidebar').classList.toggle('open');
+    }
+
+    // Mostrar botão de filtros no mobile
+    if (window.innerWidth <= 768) {
+        document.getElementById('filterToggle').style.display = 'inline-flex';
+    }
+</script>
+{% endblock %}

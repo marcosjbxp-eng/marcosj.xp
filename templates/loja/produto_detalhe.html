@@ -1,0 +1,83 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}iPhone 13 Pro 128GB Grafite | Felipe Cell{% endblock %}
+
+{% block content %}
+<!-- Breadcrumb -->
+<div class="container section-padding" style="padding-bottom: 0;">
+    <nav style="font-size: 0.9rem; color: var(--text-muted);">
+        <a href="/">Home</a> / 
+        <a href="#">Smartphones</a> / 
+        <span style="color: var(--text-main);">iPhone 13 Pro 128GB Grafite</span>
+    </nav>
+</div>
+
+<!-- Product Detail Section -->
+<section class="container product-detail-section">
+    <!-- Galeria de Imagens -->
+    <div class="product-gallery">
+        <!-- Imagem Principal -->
+        <img src="https://images.unsplash.com/photo-1592750475338-74b7b21085ab?auto=format&fit=crop&w=800&q=80" alt="iPhone 13 Pro 128GB Grafite" id="mainImage">
+    </div>
+
+    <!-- Informações do Produto -->
+    <div class="product-info-detail">
+        <h1>iPhone 13 Pro 128GB Grafite</h1>
+        
+        <div class="product-rating" style="font-size: 1.1rem;">
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star-half-stroke"></i>
+            <span style="color:var(--text-muted); font-size:0.9rem; margin-left: 5px;">(124 Avaliações)</span>
+        </div>
+
+        <div class="price">R$ 4.299,00</div>
+
+        <p class="description">
+            O iPhone 13 Pro apresenta um sistema de câmeras revolucionário, uma tela Super Retina XDR com ProMotion para uma resposta mais rápida, e o chip A15 Bionic para um desempenho sem precedentes. Aparelho semi-novo em perfeito estado de conservação, revisado pela nossa equipe técnica da Felipe Cell com garantia.
+        </p>
+
+        <!-- Seletor de Quantidade -->
+        <div style="font-weight: 500; margin-bottom: 0.5rem;">Quantidade</div>
+        <div class="quantity-selector">
+            <input type="number" value="1" min="1" max="10">
+            <button class="btn btn-primary" style="flex: 1; padding: 15px;">Adicionar ao Carrinho <i class="fa-solid fa-cart-plus ml-2"></i></button>
+        </div>
+
+        <!-- Diferenciais / Confiança -->
+        <div style="margin-top: 2rem; border-top: 1px solid var(--border-color); padding-top: 2rem;">
+            <ul style="color: var(--text-muted); line-height: 2;">
+                <li><i class="fa-solid fa-check" style="color: var(--success); width: 25px;"></i> Garantia de 90 dias Felipe Cell</li>
+                <li><i class="fa-solid fa-shield-halved" style="color: var(--success); width: 25px;"></i> Compra 100% Segura</li>
+                <li><i class="fa-solid fa-truck-fast" style="color: var(--success); width: 25px;"></i> Envio Rápido para todo o Brasil</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<!-- Abas de Detalhes Técnicos -->
+<section class="container section-padding" style="border-top: 1px solid var(--border-color);">
+    <h2 class="mb-4">Especificações Técnicas</h2>
+    <table style="width: 100%; border-collapse: collapse; text-align: left;">
+        <tr style="border-bottom: 1px solid var(--border-color);">
+            <th style="padding: 15px 0; width: 30%; color: var(--text-muted);">Marca</th>
+            <td style="padding: 15px 0; font-weight: 500;">Apple</td>
+        </tr>
+        <tr style="border-bottom: 1px solid var(--border-color);">
+            <th style="padding: 15px 0; color: var(--text-muted);">Modelo</th>
+            <td style="padding: 15px 0; font-weight: 500;">iPhone 13 Pro</td>
+        </tr>
+        <tr style="border-bottom: 1px solid var(--border-color);">
+            <th style="padding: 15px 0; color: var(--text-muted);">Armazenamento</th>
+            <td style="padding: 15px 0; font-weight: 500;">128 GB</td>
+        </tr>
+        <tr style="border-bottom: 1px solid var(--border-color);">
+            <th style="padding: 15px 0; color: var(--text-muted);">Condição</th>
+            <td style="padding: 15px 0; font-weight: 500;">Semi-novo (Revisado)</td>
+        </tr>
+    </table>
+</section>
+{% endblock %}

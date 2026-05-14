@@ -1,0 +1,166 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero">
+    <!-- Imagem de fundo premium (estilo Satechi) -->
+    <img src="https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?auto=format&fit=crop&w=1920&q=80" alt="Novos Smartphones e Acessórios" class="hero-img">
+    <div class="hero-content">
+        <h1>O Seu Novo Smartphone Está Aqui.</h1>
+        <p>Descubra as últimas novidades em tecnologia móvel e acessórios premium com garantia de qualidade Felipe Cell.</p>
+        <a href="#" class="btn btn-primary">Comprar Agora</a>
+    </div>
+</section>
+
+<!-- Shop by Category Section -->
+<section class="section-padding container">
+    <div class="text-center mb-4">
+        <h2>Compre por Categoria</h2>
+    </div>
+    
+    <div class="category-grid">
+        <!-- Categoria 1 -->
+        <a href="#" class="category-card">
+            <div class="category-img-wrap">
+                <img src="https://images.unsplash.com/photo-1512054502232-10a0a035d672?auto=format&fit=crop&w=400&q=80" alt="Smartphones">
+            </div>
+            <h3>Smartphones</h3>
+        </a>
+        
+        <!-- Categoria 2 -->
+        <a href="#" class="category-card">
+            <div class="category-img-wrap">
+                <img src="https://images.unsplash.com/photo-1583394838336-acd977736f90?auto=format&fit=crop&w=400&q=80" alt="Fones de Ouvido">
+            </div>
+            <h3>Fones de Ouvido</h3>
+        </a>
+
+        <!-- Categoria 3 -->
+        <a href="#" class="category-card">
+            <div class="category-img-wrap">
+                <img src="https://images.unsplash.com/photo-1615526659134-4bc279b9b4a4?auto=format&fit=crop&w=400&q=80" alt="Carregadores">
+            </div>
+            <h3>Carregadores</h3>
+        </a>
+
+        <!-- Categoria 4 -->
+        <a href="#" class="category-card">
+            <div class="category-img-wrap">
+                <img src="https://images.unsplash.com/photo-1601593346740-925612772716?auto=format&fit=crop&w=400&q=80" alt="Acessórios e Capas">
+            </div>
+            <h3>Capas e Películas</h3>
+        </a>
+        
+        <!-- Categoria 5 -->
+        <a href="#" class="category-card">
+            <div class="category-img-wrap">
+                <img src="https://images.unsplash.com/photo-1588508065123-287b28e01397?auto=format&fit=crop&w=400&q=80" alt="Assistência Técnica">
+            </div>
+            <h3>Assistência</h3>
+        </a>
+    </div>
+</section>
+
+<!-- Trending/Bestsellers Section -->
+<section class="section-padding container" style="background-color: var(--bg-light); border-radius: var(--border-radius);">
+    <div class="text-center mb-5">
+        <h2>Mais Vendidos</h2>
+        <p style="color: var(--text-muted);">Os queridinhos dos nossos clientes.</p>
+    </div>
+
+    <div class="product-grid">
+        <!-- Produto 1 -->
+        <div class="product-card">
+            <a href="/produto/1" class="product-img">
+                <img src="https://images.unsplash.com/photo-1592750475338-74b7b21085ab?auto=format&fit=crop&w=500&q=80" alt="iPhone 13 Pro">
+            </a>
+            <div class="product-info">
+                <div class="product-rating">
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star-half-stroke"></i>
+                    <span style="color:var(--text-muted); font-size:0.8rem; margin-left: 5px;">(124)</span>
+                </div>
+                <h3 class="product-title"><a href="/produto/1">iPhone 13 Pro 128GB Grafite</a></h3>
+                <div class="product-price">R$ 4.299,00</div>
+                <button class="btn btn-primary btn-full mt-2">Adicionar ao Carrinho</button>
+            </div>
+        </div>
+
+        <!-- Produto 2 -->
+        <div class="product-card">
+            <a href="/produto/2" class="product-img">
+                <img src="https://images.unsplash.com/photo-1600086827875-a63b01f1335c?auto=format&fit=crop&w=500&q=80" alt="AirPods Pro">
+            </a>
+            <div class="product-info">
+                <div class="product-rating">
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <span style="color:var(--text-muted); font-size:0.8rem; margin-left: 5px;">(89)</span>
+                </div>
+                <h3 class="product-title"><a href="/produto/2">Apple AirPods Pro (2ª Geração)</a></h3>
+                <div class="product-price">R$ 1.899,00</div>
+                <button class="btn btn-primary btn-full mt-2">Adicionar ao Carrinho</button>
+            </div>
+        </div>
+
+        <!-- Produto 3 -->
+        <div class="product-card">
+            <a href="/produto/3" class="product-img">
+                <img src="https://images.unsplash.com/photo-1627989580309-bfaf3e58af6f?auto=format&fit=crop&w=500&q=80" alt="Carregador 20W">
+            </a>
+            <div class="product-info">
+                <div class="product-rating">
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-regular fa-star"></i>
+                    <span style="color:var(--text-muted); font-size:0.8rem; margin-left: 5px;">(45)</span>
+                </div>
+                <h3 class="product-title"><a href="/produto/3">Carregador Rápido USB-C 20W Original</a></h3>
+                <div class="product-price">R$ 149,90</div>
+                <button class="btn btn-primary btn-full mt-2">Adicionar ao Carrinho</button>
+            </div>
+        </div>
+
+        <!-- Produto 4 -->
+        <div class="product-card">
+            <a href="/produto/4" class="product-img">
+                <img src="https://images.unsplash.com/photo-1616348436168-de43ad0db179?auto=format&fit=crop&w=500&q=80" alt="Apple Watch">
+            </a>
+            <div class="product-info">
+                <div class="product-rating">
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <span style="color:var(--text-muted); font-size:0.8rem; margin-left: 5px;">(210)</span>
+                </div>
+                <h3 class="product-title"><a href="/produto/4">Apple Watch Series 8 45mm</a></h3>
+                <div class="product-price">R$ 3.199,00</div>
+                <button class="btn btn-primary btn-full mt-2">Adicionar ao Carrinho</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Mini Banner de Assistência Técnica (Diferencial Felipe Cell) -->
+<section class="section-padding container mt-4">
+    <div style="background-color: var(--secondary-color); color: var(--text-light); padding: 3rem; border-radius: var(--border-radius); text-align: center;">
+        <h2 style="color: var(--text-light); margin-bottom: 1rem;">Seu aparelho quebrou? Nós consertamos!</h2>
+        <p style="margin-bottom: 2rem; max-width: 600px; margin-left: auto; margin-right: auto;">
+            Troca de tela, bateria, conectores e muito mais. Orçamento rápido e transparente com peças de alta qualidade.
+        </p>
+        <a href="#" class="btn btn-primary">Solicitar Orçamento <i class="fa-solid fa-wrench ml-2"></i></a>
+    </div>
+</section>
+
+{% endblock content %}
